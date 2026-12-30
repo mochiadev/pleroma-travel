@@ -34,7 +34,23 @@ const navBaseClasses = "fixed top-0 w-full z-50 transition-all duration-300 bord
 
       <!-- Logo -->
       <a href="/" class="flex-shrink-0 flex items-center gap-3 relative z-10">
-        <img src="/images/ptc_logo.avif" alt="Pleroma Travel Consult" class="h-10 w-auto" :class="!scrolled && 'brightness-0 invert'" />
+        <!-- Two files rather than `brightness-0 invert`: the new mark has a
+             white globe, which that filter flattens into a solid blob. -->
+        <img
+          src="/images/ptc_logo.webp"
+          alt="Pleroma Travel Consult"
+          width="329" height="320"
+          class="h-10 w-auto"
+          :class="!scrolled && 'hidden'"
+        />
+        <img
+          src="/images/ptc_logo_white.webp"
+          alt=""
+          aria-hidden="true"
+          width="329" height="320"
+          class="h-10 w-auto"
+          :class="scrolled && 'hidden'"
+        />
         <div class="flex flex-col leading-tight" :class="!scrolled ? 'text-white' : 'text-slate-900'">
           <span class="font-heading font-bold text-lg tracking-wider">PLEROMA</span>
           <span class="font-heading font-light text-xs tracking-[0.15em] uppercase opacity-70">Travel Consult</span>
